@@ -13,7 +13,7 @@ export function HeroScene() {
         </g>
         <ellipse cx="280" cy="700" rx="230" ry="330" fill="#b88f78" opacity=".55" filter="url(#bl)" />
       </svg>
-      <svg className="absolute right-[12%] top-[33%] w-[22%] min-w-[150px]" style={{ animation: 'drift 7s ease-in-out infinite' }} viewBox="0 0 220 110" aria-hidden>
+      <svg className="absolute bottom-[6%] right-[8%] w-[34%] sm:bottom-auto sm:right-[12%] sm:top-[33%] sm:w-[22%]" style={{ animation: 'drift 7s ease-in-out infinite' }} viewBox="0 0 220 110" aria-hidden>
         <g fill="#e9e6df" stroke="#9b9a96">
           <ellipse cx="45" cy="30" rx="38" ry="9" /><ellipse cx="175" cy="30" rx="38" ry="9" /><ellipse cx="62" cy="82" rx="34" ry="8" /><ellipse cx="158" cy="82" rx="34" ry="8" />
           <path d="M45 34 L100 60 M175 34 L120 60 M62 80 L100 66 M158 80 L120 66" strokeWidth="5" />
