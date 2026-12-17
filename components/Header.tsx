@@ -32,9 +32,9 @@ export default function Header() {
             </nav>
           </div>
           <div className="hidden items-center gap-3 lg:flex">
-            <Link href="/login" className="px-3 py-2 text-[17px] hover:underline">Login</Link>
-            <Link href="/signup" className="btn-ghost !py-2.5 text-[17px]">Explore</Link>
-            <Link href="/book-demo" className="btn-lime !py-2.5 text-[17px]">Book demo</Link>
+            <Link href="/login" className="px-3 py-2 text-[17px] hover:underline">Sign in</Link>
+            <Link href="/book-demo" className="btn-ghost !py-2.5 text-[17px]">Book demo</Link>
+            <Link href="/signup" className="btn-lime !py-2.5 text-[17px]">Get started</Link>
           </div>
           <button className="lg:hidden" aria-label="Menu" onClick={() => setMobile(!mobile)}>{mobile ? <X /> : <Menu />}</button>
         </div>
@@ -67,7 +67,7 @@ export default function Header() {
             ))}
             <Link href="/customers" onClick={() => setMobile(false)} className="block border-b border-line py-3 text-lg">Customers</Link>
             <Link href="/pricing" onClick={() => setMobile(false)} className="block border-b border-line py-3 text-lg">Pricing</Link>
-            <div className="mt-5 grid gap-3"><Link href="/login" className="btn-ghost">Login</Link><Link href="/signup" className="btn-ghost">Explore</Link><Link href="/book-demo" className="btn-lime">Book demo</Link></div>
+            <div className="mt-5 grid gap-3"><Link href="/login" className="btn-ghost">Sign in</Link><Link href="/signup" className="btn-ghost">Explore</Link><Link href="/book-demo" className="btn-lime">Book demo</Link></div>
           </div>
         )}
       </div>
