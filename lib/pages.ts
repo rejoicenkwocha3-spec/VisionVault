@@ -3,7 +3,6 @@ export type Feature = { h: string; p: string };
 export type PageDef = {
   slug: string; label: string; group: string; title: string; sub: string; tone?: 'light' | 'mist' | 'dark';
   viz: Viz; stats?: [string, string][]; features: Feature[]; chips?: string[]; faq: { q: string; a: string }[];
-  quote?: { text: string; name: string; role: string };
 };
 const vizRot: Viz[] = ['lidar', 'curate', 'eval', 'dots'];
 export const vizFor = (i: number, base: Viz): Viz => (i === 0 ? base : vizRot[(i + vizRot.indexOf(base)) % vizRot.length]);
@@ -23,20 +22,19 @@ export const PAGES: PageDef[] = [
     { h: 'Set up flexible workflows', p: 'Build multi-stage review pipelines, assign roles and tasks, and watch each project move from annotation through review to completion.' },
     { h: 'Monitor real-time performance', p: 'A live dashboard tracks project progress and the throughput and agreement of every labeler on the team.' },
     { h: 'Customise ontologies for every use case', p: 'Nest classifications as deeply as the problem demands to establish accurate ground-truth datasets.' },
-  ], { chips: ['Text', 'Audio', 'Video', 'Image', 'Document', 'LiDAR', 'DICOM', 'Geospatial', 'HTML'], stats: [['10x', 'faster labeling'], ['2 wks', 'typical time to production'], ['99%', 'label agreement targets']],
-    quote: { text: 'Our previous labeling setup took almost two months and heavy support. With VisionVault we were operational in two weeks, and the data was good when we got back.', name: 'Priya Raman', role: 'Principal Product Manager' } }),
+  ], { chips: ['Text', 'Audio', 'Video', 'Image', 'Document', 'LiDAR', 'DICOM', 'Geospatial', 'HTML'],  }),
   S('post-training-alignment', 'Post-training alignment', 'Platform', 'Align models with human judgement at scale', 'Orchestrate RLHF, rubric-based evaluation and pairwise comparison so every model release is measured against what people actually prefer.', 'eval', [
     { h: 'Pairwise comparison and ranking', p: 'Show reviewers two outputs side by side and capture a graded preference, with notes, in a single keystroke.' },
     { h: 'Rubric-based evaluation', p: 'Score outputs against criteria you define — realism, safety, factuality — and see where each model falls short.' },
     { h: 'AI-assisted judging', p: 'Use an LLM judge for a fast first pass, then route disagreements and low-confidence cases to human experts.' },
     { h: 'Close the loop into training', p: 'Failures found in production flow straight back into datasets, ready for the next fine-tuning run.' },
-  ], { stats: [['5-pt', 'preference scale'], ['3x', 'faster review cycles'], ['1', 'loop from prod to training']] }),
+  ], {  }),
   S('curation', 'Data indexing & curation', 'Platform', 'Find the data that moves your model forward', 'Index every asset, search by meaning and metadata, and curate balanced datasets instead of labeling everything.', 'curate', [
     { h: 'Search across modalities', p: 'Query images, clips and documents with plain language or metadata filters and see results instantly.' },
     { h: 'Surface edge cases', p: 'Outlier and near-duplicate detection highlights the rare scenes that matter and the redundancy that does not.' },
     { h: 'Balance your distribution', p: 'See coverage by region, condition or class and target collection where the gaps are.' },
     { h: 'Dashboards and analytics', p: 'Track volume, quality metrics and tag coverage across every dataset in a single view.' },
-  ], { stats: [['100M', 'assets indexed'], ['<1s', 'typical search latency'], ['40%', 'less data labeled']] }),
+  ], {  }),
   S('data-agents', 'Data agents', 'Platform', 'Ask your data a question, get a dataset', 'Describe what you need in plain language. Data agents translate it into a precise, auditable query and return the matching assets.', 'curate', [
     { h: 'Natural-language to structured query', p: 'Requests are converted into validated filters, never free-form code, so results are predictable and reviewable.' },
     { h: 'Built on your metadata', p: 'Agents work with your tags, captions and custom fields, and tell you honestly when a field does not exist.' },
@@ -52,11 +50,11 @@ export const PAGES: PageDef[] = [
     { h: 'SDK and API first', p: 'Everything in the UI is available programmatically for CI, training pipelines and automation.' },
     { h: 'Zero data migration', p: 'Metadata is indexed in place and assets stream through signed URLs only when needed.' },
   ]),
-  S('security', 'Security', 'Platform', 'Security and compliance you can audit', 'Enterprise-grade controls, with HIPAA, SOC 2 and GDPR-aligned practices documented in our trust center.', 'dots', [
-    { h: 'Isolation by default', p: 'Row-level security means every record is private to its owner or workspace.' },
-    { h: 'Access control', p: 'Role-based permissions, multi-factor authentication and SSO on Enterprise.' },
-    { h: 'Encryption and audit', p: 'Data is encrypted in transit and at rest, and administrative actions are logged.' },
-  ], { tone: 'dark', stats: [['SOC 2', 'aligned controls'], ['HIPAA', 'ready workflows'], ['GDPR', 'data-protection tooling']] }),
+  S('security', 'Security', 'Platform', 'Your data stays private to your account', 'Every record and file is isolated per user with row-level security, encrypted in transit, and only reachable through authenticated sessions.', 'dots', [
+    { h: 'Isolation by default', p: 'Row-level security means every record is private to its owner.' },
+    { h: 'Authenticated access', p: 'Files are served through short-lived signed links, never public URLs.' },
+    { h: 'Server-side secrets', p: 'AI and payment keys never reach the browser.' },
+  ], { tone: 'dark',  }),
 
   S('data-annotation', 'Data annotation', 'Data-as-a-service', 'Expert annotators, managed end to end', 'Vetted domain specialists matched to your task, working inside your VisionVault projects with your ontology and your QA rules.', 'arms', [
     { h: 'Specialists, not crowds', p: 'Clinicians, engineers and linguists are screened and trained on your guidelines before they touch production data.' },
@@ -78,7 +76,7 @@ export const PAGES: PageDef[] = [
     { h: 'Synchronised sensors', p: 'LiDAR, camera, radar, depth and force/torque on one timeline.' },
     { h: 'Scenario curation', p: 'Search millions of frames for the rare moments that cause failures.' },
     { h: 'Simulation to reality', p: 'Compare synthetic and real data distributions and close the gap deliberately.' },
-  ], { stats: [['6+', 'sensor types supported'], ['1', 'unified timeline'], ['10x', 'more ground truth']] }),
+  ], {  }),
   S('autonomous-vehicles-and-adas', 'Autonomous vehicles & ADAS', 'Physical AI', 'Perception data for autonomous vehicles and ADAS', 'Build perception systems across synchronised LiDAR, camera and radar with 3D scene visualisation.', 'lidar', [
     { h: '3D cuboids across frames', p: 'Track objects through point-cloud sequences with interpolation and automatic ID persistence.' },
     { h: 'Sensor fusion in one view', p: 'Project 3D labels onto every camera and check calibration drift visually.' },
@@ -152,17 +150,10 @@ export const PAGES: PageDef[] = [
   S('sports-ai', 'Sports AI', 'Enterprise', 'Sports analytics data', 'Label players, ball and events in fast-moving broadcast and tracking footage.', 'curate', [{ h: 'Player tracking', p: 'Persistent IDs through crowded scenes.' }, { h: 'Event tagging', p: 'Mark passes, shots and set pieces.' }, { h: 'Pose and keypoints', p: 'Skeleton labels for biomechanics.' }]),
   S('defense-ai', 'Defense', 'Enterprise', 'Mission-ready data for defense AI', 'Secure deployments for sensitive imagery and multi-sensor datasets.', 'dots', [{ h: 'Private deployments', p: 'VPC and on-prem options for restricted environments.' }, { h: 'Multi-sensor', p: 'EO, IR and radar in one view.' }, { h: 'Chain of custody', p: 'Full lineage on every label.' }]),
   S('audio-ai', 'Voice AI', 'Enterprise', 'Data for voice and speech AI', 'Transcription, diarisation and evaluation for conversational systems.', 'eval', [{ h: 'Transcript review', p: 'Correct ASR output against the waveform.' }, { h: 'Speaker diarisation', p: 'Separate and label speakers.' }, { h: 'Voice quality evaluation', p: 'Pairwise comparison of synthetic voices.' }]),
-  S('healthcare-ai', 'Healthcare', 'Enterprise', 'Healthcare AI data', 'HIPAA-aligned workflows for imaging, video and signals.', 'lidar', [{ h: 'Radiology and pathology', p: 'Multi-plane and gigapixel viewers.' }, { h: 'Signals', p: 'ECG with a PACS-style interface.' }, { h: 'Compliance', p: 'Access control and audit trails for PHI.' }]),
+  S('healthcare-ai', 'Healthcare', 'Enterprise', 'Healthcare AI data', 'Workflows for imaging, video and signals.', 'lidar', [{ h: 'Radiology and pathology', p: 'Multi-plane and gigapixel viewers.' }, { h: 'Signals', p: 'ECG with a PACS-style interface.' }, { h: 'Compliance', p: 'Per-user access control on every record.' }]),
   S('frontier-and-generative-ai', 'Frontier & generative AI', 'Enterprise', 'Evaluation and RLHF for generative AI', 'Human feedback, rubrics and red-teaming for the models you ship.', 'eval', [{ h: 'Preference data', p: 'Pairwise and ranked comparisons from expert raters.' }, { h: 'Rubrics', p: 'Structured scoring against your criteria.' }, { h: 'Red-teaming', p: 'Collect and triage adversarial prompts.' }]),
 
-  S('data-labs', 'VisionVault Labs', 'Resources', 'VisionVault Labs', 'A research group at the data frontier of Physical AI.', 'dots', [{ h: 'Open research', p: 'Datasets, benchmarks and papers shared with the community.' }, { h: 'Applied experiments', p: 'Testing new curation and evaluation techniques on real customer problems.' }, { h: 'Collaborations', p: 'Partnering with universities and robotics labs.' }], { tone: 'dark' }),
-  S('multimodal-dataset-emm1', 'VV-MM1 dataset', 'Resources', 'VV-MM1: a multimodal dataset', 'A research dataset pairing video, audio, text and depth for training and evaluation.', 'curate', [{ h: 'Aligned modalities', p: 'Every sample ships with time-synchronised streams.' }, { h: 'Documented splits', p: 'Clear train, validation and test partitions.' }, { h: 'Open licence', p: 'Free for research with attribution.' }]),
 ];
 
 export const PAGE_BY_SLUG = Object.fromEntries(PAGES.map((p) => [p.slug, p]));
 
-export const CASES = {
-  forterra: { name: 'Forterra', title: 'Forterra sped up model iteration by 50%', body: 'Forterra builds autonomous ground systems for demanding terrain. Moving to VisionVault gave the team ten times more ground truth at higher quality for less engineering effort, and a shared view of data health from field to training.', stats: [['50%', 'faster model iteration'], ['10x', 'more real-world data']], quote: 'We have more confidence that our vehicles can complete their missions.' },
-  uipath: { name: 'UiPath', title: 'UiPath achieved near 99% model accuracy', body: 'UiPath annotates and manages image and text data in one workspace. With real pipeline visibility the team grew its dataset tenfold and cut table-extraction errors by a factor of four.', stats: [['10x', 'dataset growth'], ['4x', 'error reduction']], quote: 'We chose VisionVault for its flexibility and the infrastructure behind it.' },
-  mmi: { name: 'MMI', title: 'MMI is building the future of digital surgery', body: 'MMI works at the intersection of robotics, computer vision and AI. As their vision effort scaled, manual data handling became a bottleneck. VisionVault became the backbone of their workflow so the team can iterate faster and focus on innovation.', stats: [['2x', 'faster iteration'], ['1', 'workflow for all data']], quote: 'VisionVault lets us focus on what matters.' },
-} as const;

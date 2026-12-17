@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-export default function LeadForm({ kind, cta, extra = false }: { kind: 'demo' | 'contact'; cta: string; extra?: boolean }) {
+export default function LeadForm({ kind, cta, }: { kind: 'contact'; cta: string }) {
   const [s, setS] = useState<'idle' | 'busy' | 'ok' | 'err'>('idle');
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault(); setS('busy');
@@ -13,7 +13,6 @@ export default function LeadForm({ kind, cta, extra = false }: { kind: 'demo' | 
     <form onSubmit={submit} className="card grid gap-4 p-6 sm:p-10">
       <div className="grid gap-4 sm:grid-cols-2"><input required name="name" placeholder="Full name" className="input" /><input required type="email" name="email" placeholder="Work email" className="input" /></div>
       <input name="company" placeholder="Company" className="input" />
-      {extra && <select name="interest" className="input"><option>Annotation & labeling</option><option>Curation</option><option>Model evaluation</option><option>Data-as-a-service</option></select>}
       <textarea name="message" rows={4} placeholder="How can we help?" className="input" />
       <button className="btn-lime" disabled={s === 'busy'}>{s === 'busy' ? 'Sending…' : cta}</button>
       {s === 'err' && <p className="text-sm text-red-700">Could not send — please try again or email us directly.</p>}

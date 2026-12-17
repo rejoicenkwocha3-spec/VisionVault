@@ -4,7 +4,7 @@ import { Check, Minus } from 'lucide-react';
 import { PLANS } from '@/lib/plans';
 import { checkoutUrl } from '@/lib/payments';
 import { supabaseServer } from '@/lib/supabase/server';
-import { CtaBand, Quote } from '@/components/ui';
+import { CtaBand } from '@/components/ui';
 
 export const metadata: Metadata = { title: 'Pricing', description: 'Simple plans that grow from prototype to production.' };
 export const dynamic = 'force-dynamic';
@@ -27,7 +27,6 @@ export default async function Pricing() {
         <div className="rounded-card bg-surface px-6 py-20 text-center sm:py-28">
           <h1 className="h-display">Pricing</h1>
           <p className="mx-auto mt-6 max-w-2xl text-xl">The multimodal data layer for AI teams — priced to grow from prototype to production at any scale, for any use case.</p>
-          <p className="mt-4 text-sm text-muted">Rated 4.8/5 by teams using VisionVault</p>
         </div>
       </section>
       <section className="gutter grid gap-5 py-8 md:grid-cols-3">
@@ -55,7 +54,6 @@ export default async function Pricing() {
         </div>
         <p className="mt-4 text-sm text-muted">Need something custom? <Link href="/contact-us" className="underline">Talk to sales</Link>. Prices shown are in USD, billed monthly.</p>
       </section>
-      <Quote text="VisionVault brought together scalability, video-native annotation, clear label visibility and the flexibility to support other modalities in one cohesive platform." name="Nadia Okafor" role="Founder & Head of AI" />
       <CtaBand title="Get the data right." />
     </>
   );

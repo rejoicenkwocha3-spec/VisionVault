@@ -16,7 +16,7 @@ export default function Footer() {
           ))}
         </div>
         <div className="mt-16 grid gap-10 border-t border-line pt-10 lg:grid-cols-2">
-          <div><Logo h={56} /><p className="mt-4 max-w-sm text-muted">300+ AI teams use VisionVault to annotate, curate and manage their visual AI data.</p></div>
+          <div><Logo h={56} /><p className="mt-4 max-w-sm text-muted">Annotate, curate and evaluate your visual AI data in one workspace.</p></div>
           <NewsletterForm />
         </div>
         <div className="mt-10 flex flex-wrap items-center justify-between gap-3 text-sm text-muted">

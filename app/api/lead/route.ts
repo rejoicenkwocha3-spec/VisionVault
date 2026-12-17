@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { createClient } from '@supabase/supabase-js';
 
 const schema = z.object({
-  kind: z.enum(['demo', 'contact', 'newsletter']), email: z.string().email().max(200),
+  kind: z.enum(['contact', 'newsletter']), email: z.string().email().max(200),
   name: z.string().max(200).optional(), company: z.string().max(200).optional(), interest: z.string().max(100).optional(), message: z.string().max(4000).optional(),
 });
 export async function POST(req: Request) {
