@@ -1,0 +1,24 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-page text-ink font-sans antialiased; font-weight: 400; }
+  h1,h2,h3 { font-weight: 300; letter-spacing: -0.035em; line-height: 1.04; }
+}
+@layer components {
+  .frame { @apply mx-auto w-full max-w-frame border-x border-line/70; }
+  .gutter { @apply px-5 sm:px-8 lg:px-10; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-[15px] font-medium transition-colors duration-200; }
+  .btn-lime { @apply btn bg-lime text-ink hover:bg-lime-hover; }
+  .btn-ghost { @apply btn border border-ink/20 bg-white/70 text-ink hover:bg-white hover:border-ink/40; }
+  .btn-dark { @apply btn bg-ink text-white hover:bg-black; }
+  .h-display { font-size: clamp(2.75rem, 7.4vw, 6.4rem); }
+  .h-section { font-size: clamp(2.1rem, 4.6vw, 3.9rem); }
+  .h-card { font-size: clamp(1.9rem, 3.4vw, 3rem); }
+  .input { @apply w-full rounded-xl border border-line bg-white px-4 py-3 text-[15px] outline-none transition focus:border-ink; }
+  .card { @apply rounded-card border border-line bg-white; }
+  .reveal { animation: rise .7s cubic-bezier(.2,.7,.2,1) both; }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(14px);} to { opacity: 1; transform: none;} }
+@keyframes drift { 0%,100% { transform: translate(0,0);} 50% { transform: translate(10px,-8px);} }
+@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee { animation: marquee 40s linear infinite; }
