@@ -17,7 +17,7 @@ const S = (slug: string, label: string, group: string, title: string, sub: strin
   ({ slug, label, group, title, sub, viz, features, faq: faq(label.toLowerCase()), tone: 'light', ...extra });
 
 export const PAGES: PageDef[] = [
-  S('annotate', 'Annotation & labeling', 'Platform', 'Achieve high-quality data labeling 10x faster', 'Annotate and review images, video, audio, text and DICOM with custom workflows, AI-assisted automation and human-in-the-loop evaluation.', 'lidar', [
+  S('annotate', 'Annotation & labeling', 'Platform', 'High-quality data labeling, built around your workflow', 'Annotate and review images, video, audio, text and DICOM with custom workflows, AI-assisted automation and human-in-the-loop evaluation.', 'lidar', [
     { h: 'Generate multimodal labels, fast', p: 'Manage and automate labeling, track lineage and scale annotation operations with complete visibility into every label that reaches training.' },
     { h: 'Set up flexible workflows', p: 'Build multi-stage review pipelines, assign roles and tasks, and watch each project move from annotation through review to completion.' },
     { h: 'Monitor real-time performance', p: 'A live dashboard tracks project progress and the throughput and agreement of every labeler on the team.' },
